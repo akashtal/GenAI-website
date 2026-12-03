@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import "./globals.css"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-// Cookieless visitor analytics, readable through the Vercel dashboard/API (independent of GA4).
 import { Analytics } from "@vercel/analytics/next"
 import { JsonLd } from "@/components/SEC/json-ld"
 import { GoogleTagManager } from "@/components/SEC/google-tag-manager"
