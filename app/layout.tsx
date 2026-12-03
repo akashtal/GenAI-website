@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import "./globals.css"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 import { JsonLd } from "@/components/SEC/json-ld"
 import { GoogleTagManager } from "@/components/SEC/google-tag-manager"
 import { GoogleAnalytics } from "@/components/SEC/google-analytics"
@@ -67,6 +68,7 @@ export default function RootLayout({
         <WhatsAppFloat />
         <Toaster theme="dark" position="top-center" richColors closeButton />
         <SpeedInsights />
+        <Analytics />
         <JsonLd />
         <GoogleTagManager />
         <GoogleAnalytics />
