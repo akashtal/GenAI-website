@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
             We use Google Analytics and Google Tag Manager to understand website traffic, and Google Ads conversion tracking to measure
             our advertising. These services may set cookies and process usage data on Google&apos;s servers. You can block or delete
             cookies in your browser settings, and opt out of Google Analytics with Google&apos;s browser add-on. We also use Vercel
-            Speed Insights to measure page performance.
+            Speed Insights to measure page performance and Vercel Web Analytics, which counts visits without cookies.
           </p>
         </section>
 
