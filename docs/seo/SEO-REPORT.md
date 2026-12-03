@@ -189,3 +189,39 @@ Changed: metadata in `app/layout.tsx`, `lib/services-data.ts` and page files; `c
 - **No double counting:** 30 page views over 25 sessions (Oct 20 – Nov 16).
 - Last 90 days by source: direct 33 · Facebook 11 · Google organic 10 · Instagram 8 · Vercel 4. **Social sends as many visits as Google**, and those are mobile visits, so the mobile tap bug mostly hurt them.
 - 0 key events. After the new tracking has run for a few days: GA4 → Admin → Events → mark `generate_lead` (and optionally `contact_whatsapp` and `contact_call`) as key events.
+
+### Post-deploy verification – 20 Nov 2026 [M]
+- Root domain is primary: `https://genaidigitalsolution.com/` → 200; `www` → root (currently **307**; change to 308 in Vercel → Domains → www → Edit); `http` → `https` 308.
+- `/pricing`, `/northeast-india`, `/privacy-policy`, `/terms` and the IndexNow key file all return 200 on the root domain.
+- Mobile tap fix is live: nav height 66 px on 9 page types, and a real tap on "Explore website development" in phone emulation navigated to `/services/web-development`.
+- IndexNow: 15 URLs, all **200 "submitted, key validated"**. GSC sitemap resubmitted (queued).
+- Google index status: homepage and Guwahati page are still "Crawled – not indexed" (last crawl 2 Nov / 12 Sep). `/services/mobile-app-development` is now "Discovered". `/pricing`, `/northeast-india` and `/services/web-development` are not yet known. Next step: Request indexing in the GSC UI (see §13.2).
+
+---
+
+## Status check – 4 Dec 2026
+
+**Data access [M]**
+- GSC Wizard: trial ended, so every call is refused (`subscription_required`). No GSC, Bing or GA4 data is available through it until it's renewed.
+- Windsor.ai: only Instagram is connected (no GA4/GSC).
+- Vercel Web Analytics: had never been enabled, so there's no visitor data. `<Analytics />` is now added to `app/layout.tsx` (uncommitted); it also has to be enabled in Vercel → gen-ai → Analytics.
+- Vercel runtime errors (7 days): none.
+
+**Indexing signal [M – third-party web search, not Google]:** no pages from the domain appear, even for the exact company name.
+
+**Live performance [M – Lighthouse 12.2.1 mobile, 2 runs]**
+| | 20 Nov (before) | 4 Dec |
+|---|---|---|
+| Performance | 54–61 | 68–77 |
+| FCP | 3.0–3.3 s | 2.0–2.2 s |
+| LCP | 5.4–5.7 s | 3.8–3.9 s |
+| TBT | 470–700 ms | 390–590 ms |
+| Accessibility | 89 | 100 |
+Largest remaining cost: a redirect from root to www (~830 ms), then Google Tag Manager (~267 ms blocking, 504 KB).
+
+**Domain problem [M – Vercel API + curl]**
+- `genaidigitalsolution.com` is not attached to the Vercel project (404). Only `www.` is, and it was re-created minutes before this check.
+- The root domain 307-redirects to `www.`, while canonicals, the sitemap, GSC, Bing and IndexNow all use the root domain.
+- The domain lists **mixed nameservers**: Cloudflare (`june`/`toby.ns.cloudflare.com`) and Hostinger (`ns1`/`ns2.dns-parking.com`).
+
+**Fix:** (1) At the registrar, keep one nameserver set only. (2) Vercel → gen-ai → Domains: add `genaidigitalsolution.com`, make it the production domain, and set `www` to redirect to it with **308**.
