@@ -34,6 +34,12 @@ ${services}
 - [Digital Marketing & SEO](${SITE.url}/services): SEO, Google Business Profile, social media and performance marketing.
 - [Web development in Guwahati](${SITE.url}/web-development-company-guwahati): local web and app development for Guwahati and Assam businesses.
 - [Northeast India](${SITE.url}/northeast-india): websites, apps and software for businesses in all eight Northeast states (Assam, Meghalaya, Tripura, Manipur, Mizoram, Nagaland, Arunachal Pradesh, Sikkim), delivered remotely from Guwahati.
+- [All of India](${SITE.url}/locations/india): web, app and software development for businesses in every Indian state (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune and more), delivered remotely from Guwahati.
+- [United Kingdom](${SITE.url}/locations/united-kingdom): offshore development for UK businesses, quoted in GBP, with UK-morning overlap.
+- [United States](${SITE.url}/locations/united-states): offshore development for US companies, quoted in USD, async-first.
+- [UAE & Middle East](${SITE.url}/locations/uae): websites and apps for UAE/GCC businesses, English–Arabic (RTL), near-identical working hours.
+- [Australia & New Zealand](${SITE.url}/locations/australia): offshore development for Australian businesses, quoted in AUD.
+- [All locations](${SITE.url}/locations): overview of every region we serve.
 - [Pricing](${SITE.url}/pricing): typical prices and timelines – business websites from ₹15,000, mobile apps from ₹50,000.
 
 ## Selected work

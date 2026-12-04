@@ -1,10 +1,9 @@
-import Image from "next/image"
 import { Clock, FolderCheck, Rocket, Users, Zap } from "lucide-react"
-import videoImg from "@/public/video.png"
-import hashviewImg from "@/public/6.jpeg"
-import { AccentBright, Button, HeroDecor, IconTile, type TileTone } from "@/components/site/ui"
+import { Button, HeroDecor, IconTile, type TileTone } from "@/components/site/ui"
 import { GoogleRatingChip, RegistrationPill, RegistrationRow } from "@/components/site/trust-badges"
+import { TypingText } from "@/components/site/typing-text"
 import { AuditForm } from "./audit-form"
+import { HeroScene } from "./hero-scene"
 
 // Keep these consistent with the About page – inconsistent numbers destroy trust.
 const stats: { value: string; label: string; icon: typeof Rocket; tone: TileTone }[] = [
@@ -23,7 +22,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <RegistrationPill />
             <h1 id="hero-heading" className="mt-7 text-balance text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
-              Website, App &amp; Software Development <AccentBright>in Guwahati</AccentBright>
+              Website, App &amp; Software Development <span className="block">in <TypingText /></span>
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75 sm:text-xl">
               We build fast websites, Android &amp; iOS apps, CRM/ERP systems and AI chatbots for businesses across Assam,
@@ -40,20 +39,10 @@ export function Hero() {
             <AuditForm />
           </div>
 
-          {/* Real product screenshots as the hero visual */}
-          <div className="relative hidden min-h-[30rem] lg:col-span-5 lg:block">
-            <div className="absolute right-0 top-8 w-[92%] -rotate-2 overflow-hidden rounded-2xl bg-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/10">
-              <div className="flex gap-1.5 bg-[#eef0f7] px-3 py-2.5" aria-hidden="true">
-                <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="size-2.5 rounded-full bg-[#febc2e]" />
-                <span className="size-2.5 rounded-full bg-[#28c840]" />
-              </div>
-              <Image src={videoImg} alt="AI video analytics dashboard built by Gen AI Digital Solutions" placeholder="blur" priority sizes="520px" quality={75} className="h-auto w-full" />
-            </div>
-            <div className="absolute bottom-0 left-2 w-[38%] rotate-3 overflow-hidden rounded-[1.75rem] border-[6px] border-[#0b0d24] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
-              <Image src={hashviewImg} alt="HashView reviews and rewards app screen" placeholder="blur" priority sizes="200px" quality={75} className="h-auto w-full" />
-            </div>
-            <div className="absolute left-[40%] top-[58%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)]">
+          {/* Isometric 3D illustration (pure CSS, see hero-scene.tsx) */}
+          <div className="relative -mt-6 h-[18rem] sm:h-[24rem] lg:col-span-5 lg:mt-0 lg:h-auto lg:min-h-[30rem]">
+            <HeroScene />
+            <div className="absolute bottom-6 left-0 hidden items-center gap-3 rounded-2xl lg:flex bg-white px-4 py-3 text-navy shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)]">
               <span className="inline-flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-bright to-amber text-white">
                 <Zap className="size-5" aria-hidden="true" />
               </span>

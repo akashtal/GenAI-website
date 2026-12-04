@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { AccentBright, Eyebrow, IconTile, PageHero, type TileTone } from "@/components/site/ui"
 import { SITE, trackEvent, whatsappLink } from "@/lib/site"
+import { TypingText } from "@/components/site/typing-text"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
 
 const cardTones: TileTone[] = ["sage", "peach", "lilac", "sky", "butter"]
@@ -147,6 +148,7 @@ export default function ContactPage() {
           title={
             <>
               Let&apos;s build <AccentBright>something great</AccentBright>
+              <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}for your business in <TypingText /></span>
             </>
           }
           intro="Tell us about your project and get a free, fixed quote within 24 hours, or message us on WhatsApp for a faster reply."

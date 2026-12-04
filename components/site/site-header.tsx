@@ -1,13 +1,15 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ComponentType } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react"
 import { SITE, trackEvent } from "@/lib/site"
-import { industryLinks, locationLinks, neCities, primaryLinks, serviceLinks } from "./nav-data"
-import { IconTile } from "./ui"
+import { indiaLocationLinks, industryLinks, internationalLocationLinks, locationLinks, primaryLinks, serviceLinks } from "./nav-data"
+
+type MenuItem = { name: string; href: string; icon?: ComponentType<{ className?: string }>; tone?: TileTone }
+import { IconTile, type TileTone } from "./ui"
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
@@ -39,13 +41,16 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_6px_24px_-12px_rgba(20,23,58,0.25)]" : ""}`}>
-      <div className="mx-auto flex h-[4.25rem] max-w-[88rem] items-center justify-between gap-4 px-4 sm:px-6 lg:h-20">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} – home`}>
-          <Image src="/images/gen-ai-logo.png" alt="" width={40} height={40} className="size-10" priority />
+    <>
+    {/* Fixed header + spacer of the same height, so it always stays at the top while content scrolls under it */}
+    <div aria-hidden="true" className="h-[4.75rem] lg:h-[5.5rem]" />
+    <header className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_6px_24px_-12px_rgba(20,23,58,0.25)]" : "border-b border-line/60"}`}>
+      <div className="mx-auto flex h-[4.75rem] max-w-[88rem] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[5.5rem]">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${SITE.name} – home`}>
+          <Image src="/images/gen-ai-logo.png" alt="" width={64} height={64} className="size-12 lg:size-14" priority />
           <span className="leading-none">
-            <span className="block text-[1.05rem] font-extrabold tracking-tight text-navy">Gen AI</span>
-            <span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-brand">Digital Solutions</span>
+            <span className="block text-[1.3rem] font-extrabold tracking-tight text-navy lg:text-[1.45rem]">Gen AI</span>
+            <span className="mt-0.5 block text-[0.72rem] font-bold uppercase tracking-[0.18em] text-brand lg:text-[0.78rem]">Digital Solutions</span>
           </span>
         </Link>
 
@@ -104,7 +109,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-white px-4 pb-28 pt-3 xl:hidden">
+        <div id="mobile-menu" className="h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white px-4 pb-28 pt-3 xl:hidden">
           <ul className="space-y-1">
             {primaryLinks.map((l) => (
               <li key={l.name}>
@@ -121,10 +126,10 @@ export function SiteHeader() {
                     </button>
                     {mobileSection === l.menu && (
                       <ul className="mb-2 grid gap-1 pl-2">
-                        {(l.menu === "services" ? serviceLinks : l.menu === "industries" ? industryLinks : locationLinks).map((s) => (
+                        {((l.menu === "services" ? serviceLinks : l.menu === "industries" ? industryLinks : locationLinks) as MenuItem[]).map((s) => (
                           <li key={s.name}>
                             <Link href={s.href} className="flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold text-body hover:bg-mist hover:text-navy">
-                              {"icon" in s && <IconTile icon={s.icon} tone={s.tone} size="sm" />}
+                              {s.icon && <IconTile icon={s.icon} tone={s.tone} size="sm" />}
                               {s.name}
                             </Link>
                           </li>
@@ -154,6 +159,7 @@ export function SiteHeader() {
         </div>
       )}
     </header>
+    </>
   )
 }
 
@@ -189,15 +195,25 @@ function MegaMenu({ kind }: { kind: "services" | "industries" | "locations" }) {
       </div>
     )
   }
-  return (
-    <div className={`${card} w-80 p-4`}>
-      {locationLinks.map((s) => (
+  const group = (title: string, links: { name: string; href: string }[]) => (
+    <div>
+      <p className="px-3 pb-1.5 text-xs font-bold uppercase tracking-wider text-mute">{title}</p>
+      {links.map((s) => (
         <Link key={s.name} href={s.href} className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-bold text-navy hover:bg-mist">
           {s.name} <ArrowRight className="size-4 text-brand" aria-hidden="true" />
         </Link>
       ))}
-      <p className="mt-3 border-t border-line px-3 pt-3 text-xs font-bold uppercase tracking-wider text-mute">Serving businesses in</p>
-      <p className="px-3 pt-1.5 text-xs leading-relaxed text-body">{neCities.join(" · ")}</p>
+    </div>
+  )
+  return (
+    <div className={`${card} w-[34rem] p-4`}>
+      <div className="grid grid-cols-2 gap-2">
+        {group("India", indiaLocationLinks)}
+        {group("International", internationalLocationLinks)}
+      </div>
+      <Link href="/locations" className="mt-3 flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-sm font-bold text-white hover:bg-navy-2">
+        All locations: India &amp; worldwide <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
     </div>
   )
 }

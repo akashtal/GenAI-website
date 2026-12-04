@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
-import { industryLinks, neCities } from "@/components/site/nav-data"
+import { industryLinks } from "@/components/site/nav-data"
+import { INDIA_CITIES } from "@/lib/locations-data"
 import { Accent, IconTile, SectionHeading } from "@/components/site/ui"
 
 export function IndustriesLocations() {
@@ -34,21 +35,21 @@ export function IndustriesLocations() {
           <span className="relative inline-flex size-12 items-center justify-center rounded-2xl bg-brand text-white">
             <MapPin className="size-6" aria-hidden="true" />
           </span>
-          <h3 className="relative mt-5 text-2xl font-extrabold tracking-tight">Across Northeast India</h3>
-          <p className="relative mt-3 leading-relaxed text-white/75">On-site meetings in Guwahati, remote delivery everywhere else.</p>
+          <h3 className="relative mt-5 text-2xl font-extrabold tracking-tight">Across India &amp; worldwide</h3>
+          <p className="relative mt-3 leading-relaxed text-white/75">Headquartered in Guwahati, with clients in every Indian state and abroad. In-person meetings in Guwahati, remote delivery everywhere else.</p>
           <ul className="relative mt-6 flex flex-wrap gap-2">
-            {neCities.map((c) => (
+            {[...INDIA_CITIES.filter((c) => c !== "Guwahati").slice(0, 8), "Guwahati", "UK", "USA", "UAE", "Australia"].map((c) => (
               <li key={c} className="rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white/90 ring-1 ring-white/10">
                 {c}
               </li>
             ))}
           </ul>
           <div className="relative mt-8 flex flex-col gap-2 sm:flex-row sm:gap-5">
-            <Link href="/web-development-company-guwahati" className="inline-flex items-center gap-1.5 font-bold text-brand-bright hover:text-amber">
-              Web development in Guwahati <ArrowRight className="size-4" aria-hidden="true" />
+            <Link href="/locations" className="inline-flex items-center gap-1.5 font-bold text-brand-bright hover:text-amber">
+              All locations <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <Link href="/northeast-india" className="inline-flex items-center gap-1.5 font-bold text-brand-bright hover:text-amber">
-              Northeast India <ArrowRight className="size-4" aria-hidden="true" />
+            <Link href="/locations#international" className="inline-flex items-center gap-1.5 font-bold text-brand-bright hover:text-amber">
+              International clients <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

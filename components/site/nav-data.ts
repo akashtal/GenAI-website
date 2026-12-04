@@ -19,10 +19,20 @@ export const industryLinks = [
   { name: "Startups & SaaS", href: "/services/custom-software-development", icon: Rocket, tone: "butter" as TileTone },
 ]
 
-export const locationLinks = [
-  { name: "Guwahati", href: "/web-development-company-guwahati" },
+export const indiaLocationLinks = [
+  { name: "Guwahati (HQ)", href: "/web-development-company-guwahati" },
   { name: "Northeast India", href: "/northeast-india" },
+  { name: "All of India", href: "/locations/india" },
 ]
+
+export const internationalLocationLinks = [
+  { name: "United Kingdom", href: "/locations/united-kingdom" },
+  { name: "United States", href: "/locations/united-states" },
+  { name: "UAE & Middle East", href: "/locations/uae" },
+  { name: "Australia & NZ", href: "/locations/australia" },
+]
+
+export const locationLinks = [...indiaLocationLinks, ...internationalLocationLinks, { name: "All locations", href: "/locations" }]
 
 export const neCities = ["Guwahati", "Shillong", "Silchar", "Dibrugarh", "Jorhat", "Tezpur", "Imphal", "Agartala", "Itanagar", "Kohima", "Aizawl", "Gangtok"]
 
@@ -31,7 +41,7 @@ export const primaryLinks = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services", menu: "services" as const },
   { name: "Industries", href: "/projects", menu: "industries" as const },
-  { name: "Locations", href: "/northeast-india", menu: "locations" as const },
+  { name: "Locations", href: "/locations", menu: "locations" as const },
   { name: "Portfolio", href: "/projects" },
   { name: "Pricing", href: "/pricing" },
   { name: "Contact", href: "/contact" },

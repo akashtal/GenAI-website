@@ -4,7 +4,7 @@ const baseUrl = "https://genaidigitalsolution.com"
 
 // Bump this when page content meaningfully changes. A constant date is better than `new Date()`,
 // which tells Google every page changed on every crawl (and gets ignored as a result).
-const LAST_UPDATED = new Date("2026-11-20")
+const LAST_UPDATED = new Date("2026-12-04")
 
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
@@ -15,6 +15,12 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/services/ai-solutions", priority: 0.9, changeFrequency: "monthly" },
   { path: "/web-development-company-guwahati", priority: 0.8, changeFrequency: "monthly" },
   { path: "/northeast-india", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/locations", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/locations/india", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/locations/united-kingdom", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/locations/united-states", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/locations/uae", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/locations/australia", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },

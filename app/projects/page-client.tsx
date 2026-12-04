@@ -2,6 +2,7 @@ import Image from "next/image"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { CtaBand } from "@/components/site/cta-band"
+import { TypingText } from "@/components/site/typing-text"
 import { AccentBright, Button, PageHero } from "@/components/site/ui"
 
 // Real screenshots only – never add placeholder work here.
@@ -33,33 +34,7 @@ const projects = [
     tags: ["PHP", "MySQL", "Bootstrap", "CSS", "JavaScript"],
     
   },
-  {
-    id: 4,
-    title: "Task Management App",
-    category: "Productivity Tool",
-    description: "Collaborative task management application with real-time updates, team collaboration, file sharing, and progress tracking. Includes kanban boards and calendar integration.",
-    image: "/task.png",
-    tags: ["Next.js", "Socket.io", "PostgreSQL", "Prisma", "NextAuth", "Tailwind CSS"],
-    
-  },
-  {
-    id: 5,
-    title: "Multi Theme Selector",
-    category: "UI Component",
-    description: "A customizable theme selector allowing users to switch between multiple color schemes and UI themes in real time, with preferences saved for future visits.",
-    image: "/multi-theam.png",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Context API", "LocalStorage"],
-    
-  },
-  {
-    id: 6,
-    title: "Portfolio Website",
-    category: "Personal Branding",
-    description: "Modern, responsive portfolio website with smooth animations, dark mode support, contact form, and SEO optimization. Built with performance and accessibility in mind.",
-    image: "/port.png",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Icons"],
-    
-  },
+
   {
     id: 7,
     title: "E-commerce WordPress Store",
@@ -76,15 +51,6 @@ const projects = [
     description: "A stunning portfolio website built with WordPress featuring custom post types, advanced custom fields, responsive design, SEO optimization, and gallery showcase.",
     image: "/p1.jpeg",
     tags: ["WordPress", "PHP", "ACF", "Custom CSS", "SEO", "Contact Form 7"],
-    
-  },
-  {
-    id: 9,
-    title: "Company Data Scraper",
-    category: "Data Extraction",
-    description: "An automated web scraping solution built with Next.js that extracts company details, contact information, market data, and business insights from multiple sources.",
-    image: "/web-scap.png",
-    tags: ["Next.js", "Puppeteer", "Cheerio", "Node.js", "MongoDB", "CSV Export"],
     
   },
   {
@@ -138,6 +104,7 @@ export default function ProjectsPage() {
           title={
             <>
               Websites, apps &amp; AI platforms <AccentBright>we&apos;ve shipped</AccentBright>
+              <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}for businesses in <TypingText /></span>
             </>
           }
           intro={`${projects.length} projects across web, mobile, e-commerce, dashboards and AI, for clients in India, the UK and USA.`}

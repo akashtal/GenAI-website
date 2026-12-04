@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/site/cta-band"
 import { Accent, AccentBright, Button, Check, Eyebrow, IconTile, PageHero, SectionHeading, type TileTone } from "@/components/site/ui"
 import { RegistrationRow } from "@/components/site/trust-badges"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
+import { TypingText } from "@/components/site/typing-text"
 import { whatsappLink } from "@/lib/site"
 
 // Keep these consistent with the homepage – inconsistent numbers destroy trust.
@@ -42,6 +43,7 @@ export default function AboutPage() {
           title={
             <>
               Transforming ideas into <AccentBright>digital reality</AccentBright>
+              <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}for businesses in <TypingText /></span>
             </>
           }
           intro="We're a Guwahati-based team of engineers and designers building websites, mobile apps, custom software and AI solutions for businesses across Northeast India, India and the world."

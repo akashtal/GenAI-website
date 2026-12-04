@@ -6,9 +6,9 @@ import { CtaBand } from "@/components/site/cta-band"
 import { Accent, AccentBright, Button, Check, Eyebrow, IconTile, PageHero, SectionHeading, tileTones, type TileTone } from "@/components/site/ui"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
 import { SITE, whatsappLink } from "@/lib/site"
+import { TypingText } from "@/components/site/typing-text"
 import { SERVICES, SERVICE_MARKETS, type IconKey, type ServiceData } from "@/lib/services-data"
 
-const iconMap: Record<IconKey, LucideIcon> = { globe: Globe, code: Code2, smartphone: Smartphone, database: Database, zap: Zap }
 
 const assurances: { icon: LucideIcon; label: string; tone: TileTone }[] = [
   { icon: FileCheck, label: "Fixed quote before we start", tone: "peach" },
@@ -17,9 +17,11 @@ const assurances: { icon: LucideIcon; label: string; tone: TileTone }[] = [
   { icon: Globe, label: "Clients in India & abroad", tone: "sky" },
 ]
 
+const iconMap: Record<IconKey, LucideIcon> = { globe: Globe, code: Code2, smartphone: Smartphone, database: Database, zap: Zap }
+
 const tones = Object.keys(tileTones) as TileTone[]
 
-export function ServicePageTemplate({ service }: { service: ServiceData }) {
+export function ServicePageTemplate({ service, crumbs }: { service: ServiceData; crumbs?: { name: string; href?: string }[] }) {
   const HeroIcon = iconMap[service.icon] ?? Globe
   const related = SERVICES.filter((s) => s.slug !== service.slug)
   const waMessage = `Hi! I'm interested in ${service.name.toLowerCase()} and would like a quote.`
@@ -30,11 +32,12 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
       <SiteHeader />
       <main>
         <PageHero
-          crumbs={isService ? [{ name: "Services", href: "/services" }, { name: service.shortName }] : [{ name: service.shortName }]}
+          crumbs={crumbs ?? (isService ? [{ name: "Services", href: "/services" }, { name: service.shortName }] : [{ name: service.shortName }])}
           eyebrow={service.badge}
           title={
             <>
               {service.headline} <AccentBright>{service.headlineAccent}</AccentBright>
+              {isService && <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}for businesses in <TypingText /></span>}
             </>
           }
           intro={service.subheadline}

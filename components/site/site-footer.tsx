@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { SITE, whatsappLink } from "@/lib/site"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
-import { neCities, serviceLinks } from "./nav-data"
+import { locationLinks, serviceLinks } from "./nav-data"
 import { RegistrationRow } from "./trust-badges"
 
 const company = [
@@ -79,18 +79,14 @@ export function SiteFooter() {
               <div className="col-span-2 sm:col-span-1">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">Locations</h2>
                 <ul className="mt-5 space-y-3">
-                  <li>
-                    <Link href="/web-development-company-guwahati" className="text-white/75 hover:text-brand-bright">
-                      Web development in Guwahati
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/northeast-india" className="text-white/75 hover:text-brand-bright">
-                      Northeast India
-                    </Link>
-                  </li>
+                  {locationLinks.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-white/75 hover:text-brand-bright">
+                        {l.name}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
-                <p className="mt-5 text-sm leading-relaxed text-white/55">{neCities.join(" · ")}</p>
               </div>
             </div>
           </div>

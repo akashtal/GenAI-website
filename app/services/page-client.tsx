@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { CtaBand } from "@/components/site/cta-band"
 import { Accent, AccentBright, Button, IconTile, PageHero, SectionHeading, type TileTone } from "@/components/site/ui"
 import { serviceLinks } from "@/components/site/nav-data"
+import { TypingText } from "@/components/site/typing-text"
 import { SERVICES } from "@/lib/services-data"
 
 // Detail pages come from lib/services-data – each card links to its own SEO landing page.
@@ -34,6 +35,7 @@ export default function ServicesPage() {
           title={
             <>
               Custom software &amp; <AccentBright>AI development services</AccentBright>
+              <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}in <TypingText /></span>
             </>
           }
           intro="Websites, mobile apps, custom software, CRM/ERP and AI, designed, built and supported end-to-end for businesses across India and worldwide."

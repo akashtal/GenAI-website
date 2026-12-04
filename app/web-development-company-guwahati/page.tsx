@@ -48,7 +48,7 @@ export default function GuwahatiPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE.url}/services` },
+          { "@type": "ListItem", position: 2, name: "Locations", item: `${SITE.url}/locations` },
           { "@type": "ListItem", position: 3, name: "Guwahati", item: url },
         ],
       },
@@ -58,7 +58,7 @@ export default function GuwahatiPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ServicePageTemplate service={page} />
+      <ServicePageTemplate service={page} crumbs={[{ name: "Locations", href: "/locations" }, { name: page.shortName }]} />
     </>
   )
 }

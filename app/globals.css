@@ -147,9 +147,13 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* clip (not hidden) so the page never becomes its own scroll container */
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  html {
+    scroll-padding-top: 6.5rem; /* keep #anchors clear of the fixed header */
   }
   body {
     @apply bg-background text-foreground;
@@ -923,4 +927,26 @@
 /* Leave room for the mobile sticky contact bar */
 @media (max-width: 767px) {
   body { padding-bottom: 72px; }
+}
+
+/* Blinking caret for the typing headline (components/site/typing-text.tsx) */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Gentle bob for the floating logos in the hero scene (components/home/hero-scene.tsx) */
+@keyframes iso-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }

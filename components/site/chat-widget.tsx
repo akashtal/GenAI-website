@@ -250,7 +250,7 @@ export function ChatWidget() {
           onClick={() => setOpen(true)}
           className="mb-3 block max-w-[15rem] rounded-2xl rounded-bl-md bg-white px-4 py-3 text-left text-sm text-ink shadow-[0_16px_40px_-12px_rgba(20,23,58,0.45)] ring-1 ring-line"
         >
-          <span className="block font-extrabold text-navy">Hi! 👋 Need a website or app?</span>
+          <span className="block font-extrabold text-navy">Hi! Need a website or app?</span>
           <span className="mt-0.5 block text-mute">Get prices &amp; a free quote here.</span>
         </button>
       )}

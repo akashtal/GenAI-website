@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react"
 import { Accent, AccentBright, Button, Eyebrow } from "@/components/site/ui"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
 import { StaticPageShell } from "@/components/static-page-shell"
+import { TypingText } from "@/components/site/typing-text"
 import { SITE, whatsappLink } from "@/lib/site"
 
 // Every figure below is the business's own published pricing (also stated in the service-page FAQs).
@@ -105,7 +106,8 @@ export default function PricingPage() {
       eyebrow="Pricing"
       title={
         <>
-          How much do websites, apps &amp; software <AccentBright>cost?</AccentBright>
+          How much do websites, apps &amp; software <AccentBright>cost</AccentBright>
+          <span className="mt-3 block text-[0.6em] leading-tight tracking-[-0.02em] text-white">{" "}in <TypingText words={["Guwahati", "India", "North East", "Assam"]} />?</span>
         </>
       }
       intro={
