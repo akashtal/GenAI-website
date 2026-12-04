@@ -1,3 +1,5 @@
+import { MAPS_URL, SITE } from "@/lib/site"
+
 export function JsonLd() {
     const structuredData = {
         "@context": "https://schema.org",
@@ -19,17 +21,13 @@ export function JsonLd() {
                 email: "info@genaidigitalsolution.com",
                 address: {
                     "@type": "PostalAddress",
-                    streetAddress: "Guwahati",
-                    addressLocality: "Guwahati",
-                    addressRegion: "Assam",
-                    postalCode: "781001",
+                    streetAddress: `${SITE.streetAddress}, ${SITE.locality}`,
+                    addressLocality: SITE.city,
+                    addressRegion: SITE.region,
+                    postalCode: SITE.postalCode,
                     addressCountry: "IN",
                 },
-                geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: 26.1445,
-                    longitude: 91.7362,
-                },
+                hasMap: MAPS_URL,
                 priceRange: "₹₹",
                 slogan: "Websites, apps & AI software that bring you customers",
                 knowsAbout: [

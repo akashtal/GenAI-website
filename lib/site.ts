@@ -9,10 +9,17 @@ export const SITE = {
   phoneAlternate: "+91 91811 88734",
   phoneAlternateHref: "tel:+919181188734",
   whatsappNumber: "919181188734",
+  streetAddress: "No. 1, Rajgarh, Bylane 7, Kkoch Lane",
+  locality: "Sarania Hills",
   city: "Guwahati",
   region: "Assam",
+  postalCode: "781003",
   country: "India",
 } as const
+
+/** One-line postal address, used in the footer, contact page and structured data. */
+export const FULL_ADDRESS = `${SITE.streetAddress}, ${SITE.locality}, ${SITE.city}, ${SITE.region} ${SITE.postalCode}`
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${FULL_ADDRESS}, ${SITE.country}`)}`
 
 // Trust badges shown in the hero and footer. Each badge only renders when its value is filled in,
 // so the site never shows a made-up registration number or rating. Fill these from real documents.

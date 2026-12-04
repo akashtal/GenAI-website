@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { AccentBright, Eyebrow, IconTile, PageHero, type TileTone } from "@/components/site/ui"
-import { SITE, trackEvent, whatsappLink } from "@/lib/site"
+import { FULL_ADDRESS, MAPS_URL, SITE, trackEvent, whatsappLink } from "@/lib/site"
 import { TypingText } from "@/components/site/typing-text"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
 
@@ -51,10 +51,10 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Headquarters",
-    details: "Guwahati, Assam, India",
-    description: "Serving India, UK & USA",
-    href: undefined as string | undefined,
-    event: "",
+    details: FULL_ADDRESS,
+    description: "Open in Google Maps · serving India & worldwide",
+    href: MAPS_URL as string | undefined,
+    event: "contact_directions",
   },
 ]
 

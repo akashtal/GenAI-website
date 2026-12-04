@@ -92,7 +92,8 @@ export function ChatWidget() {
           source: "chat-widget",
         }),
       })
-      trackEvent("generate_lead", { source: "chat_widget", service: s.service })
+      // Only a confirmed submission counts as a lead (GA4 key event).
+      if (res.ok) trackEvent("generate_lead", { source: "chat_widget", service: s.service })
       setMsgs((m) => [
         ...m,
         res.ok
