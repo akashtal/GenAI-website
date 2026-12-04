@@ -38,12 +38,12 @@ export function WhatsAppFloat() {
       </a>
 
       {/* Mobile sticky action bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-[60] border-t border-white/10 bg-black/85 backdrop-blur-xl px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-[60] border-t border-line bg-white/95 backdrop-blur-xl px-3 shadow-[0_-8px_24px_-12px_rgba(20,23,58,0.25)] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="grid grid-cols-3 gap-2">
           <a
             href={SITE.phoneHref}
             onClick={() => trackEvent("contact_call", { location: "mobile_bar", page: pathname })}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-white/15 py-3 text-sm font-medium text-white"
+            className="flex items-center justify-center gap-1.5 rounded-full border border-line py-3 text-sm font-bold text-navy"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.11 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
             Call
@@ -53,7 +53,7 @@ export function WhatsAppFloat() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("contact_whatsapp", { location: "mobile_bar", page: pathname })}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#15803d] py-3 text-sm font-semibold text-white"
+            className="flex items-center justify-center gap-1.5 rounded-full bg-[#15803d] py-3 text-sm font-bold text-white"
           >
             <WhatsAppIcon className="w-4 h-4" />
             WhatsApp
@@ -61,7 +61,7 @@ export function WhatsAppFloat() {
           <a
             href="/contact#quote"
             onClick={() => trackEvent("cta_click", { location: "mobile_bar", page: pathname })}
-            className="flex items-center justify-center rounded-xl bg-white py-3 text-sm font-semibold text-black"
+            className="flex items-center justify-center rounded-full bg-brand py-3 text-sm font-bold text-white"
           >
             Free quote
           </a>

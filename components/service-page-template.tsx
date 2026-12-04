@@ -1,134 +1,90 @@
-"use client"
-
 import Link from "next/link"
-import dynamic from "next/dynamic"
-import { motion } from "framer-motion"
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ChevronRight,
-  Clock,
-  Code,
-  Database,
-  FileCheck,
-  Globe,
-  MapPin,
-  MessagesSquare,
-  Smartphone,
-  Zap,
-  type LucideIcon,
-} from "lucide-react"
-import { GlassmorphismNav } from "@/components/glassmorphism-nav"
-import { Footer } from "@/components/footer"
+import { ArrowRight, Clock, Code2, Database, FileCheck, Globe, MapPin, MessagesSquare, Smartphone, Zap, type LucideIcon } from "lucide-react"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { CtaBand } from "@/components/site/cta-band"
+import { Accent, AccentBright, Button, Check, Eyebrow, IconTile, PageHero, SectionHeading, tileTones, type TileTone } from "@/components/site/ui"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
-import { SITE, trackEvent, whatsappLink } from "@/lib/site"
+import { SITE, whatsappLink } from "@/lib/site"
 import { SERVICES, SERVICE_MARKETS, type IconKey, type ServiceData } from "@/lib/services-data"
 
-const Aurora = dynamic(() => import("@/components/aurora-bg"), { ssr: false })
+const iconMap: Record<IconKey, LucideIcon> = { globe: Globe, code: Code2, smartphone: Smartphone, database: Database, zap: Zap }
 
-const iconMap: Record<IconKey, LucideIcon> = {
-  globe: Globe,
-  code: Code,
-  smartphone: Smartphone,
-  database: Database,
-  zap: Zap,
-}
-
-const assurances = [
-  { icon: FileCheck, label: "Fixed quote before we start" },
-  { icon: Clock, label: "Reply within 24 hours" },
-  { icon: MessagesSquare, label: "Weekly demos & updates" },
-  { icon: Globe, label: "Clients in India & abroad" },
+const assurances: { icon: LucideIcon; label: string; tone: TileTone }[] = [
+  { icon: FileCheck, label: "Fixed quote before we start", tone: "peach" },
+  { icon: Clock, label: "Reply within 24 hours", tone: "lilac" },
+  { icon: MessagesSquare, label: "Weekly demos & updates", tone: "sage" },
+  { icon: Globe, label: "Clients in India & abroad", tone: "sky" },
 ]
+
+const tones = Object.keys(tileTones) as TileTone[]
 
 export function ServicePageTemplate({ service }: { service: ServiceData }) {
   const HeroIcon = iconMap[service.icon] ?? Globe
   const related = SERVICES.filter((s) => s.slug !== service.slug)
   const waMessage = `Hi! I'm interested in ${service.name.toLowerCase()} and would like a quote.`
+  const isService = SERVICES.some((s) => s.slug === service.slug)
 
   return (
-    <div className="min-h-screen overflow-hidden bg-black">
-      <div className="fixed inset-0 h-full w-full opacity-70" aria-hidden="true">
-        <Aurora colorStops={["#1e293b", "#0f766e", "#1e3a5f"]} amplitude={1.0} blend={0.5} speed={0.5} />
-      </div>
-      <GlassmorphismNav />
-
-      <main className="relative z-10">
-        {/* ── Hero ── */}
-        <section className="px-4 pb-16 pt-32 md:pt-40">
-          <div className="mx-auto max-w-5xl text-center">
-            {/* Breadcrumbs (mirrors BreadcrumbList schema) */}
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-1 text-xs text-white/50">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <ChevronRight className="h-3 w-3" />
-              <Link href="/services" className="hover:text-white">Services</Link>
-              <ChevronRight className="h-3 w-3" />
-              <span className="text-white/80" aria-current="page">{service.shortName}</span>
-            </nav>
-
-            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-200 sm:text-sm">
-              <HeroIcon className="h-4 w-4" aria-hidden="true" />
-              {service.badge}
-            </p>
-
-            <h1 className="mx-auto mt-6 max-w-4xl text-balance text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {service.headline}{" "}
-              <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 bg-clip-text text-transparent">
-                {service.headlineAccent}
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-white/75 md:text-xl">
-              {service.subheadline}
-            </p>
-
-            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/contact#quote"
-                onClick={() => trackEvent("cta_click", { location: "service_hero", service: service.slug })}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-black transition-all hover:-translate-y-0.5 hover:bg-slate-100"
-              >
-                Get a free quote
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href={whatsappLink(waMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("contact_whatsapp", { location: "service_hero", service: service.slug })}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15803d] px-7 py-4 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#166534]"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Chat on WhatsApp
-              </a>
+    <div className="min-h-screen bg-white text-ink">
+      <SiteHeader />
+      <main>
+        <PageHero
+          crumbs={isService ? [{ name: "Services", href: "/services" }, { name: service.shortName }] : [{ name: service.shortName }]}
+          eyebrow={service.badge}
+          title={
+            <>
+              {service.headline} <AccentBright>{service.headlineAccent}</AccentBright>
+            </>
+          }
+          intro={service.subheadline}
+          aside={
+            <div className="rounded-3xl bg-white p-6 text-navy sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-amber text-white">
+                  <HeroIcon className="size-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-lg font-extrabold leading-tight">{service.name}</p>
+                  {service.priceFrom && <p className="text-sm font-bold text-mint">{service.priceFrom.note}</p>}
+                </div>
+              </div>
+              <ul className="mt-5 space-y-3">
+                {assurances.map((a) => (
+                  <li key={a.label} className="flex items-center gap-3 text-sm font-semibold text-body">
+                    <IconTile icon={a.icon} tone={a.tone} size="sm" />
+                    {a.label}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              {assurances.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2 text-sm text-white/55">
-                  <Icon className="h-4 w-4 text-emerald-300/80" aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
+          }
+        >
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button href="/contact#quote" arrow event="cta_click" params={{ location: "service_hero", service: service.slug }}>
+              Get a Free Quote
+            </Button>
+            <Button href={whatsappLink(waMessage)} variant="whatsapp" external event="contact_whatsapp" params={{ location: "service_hero", service: service.slug }}>
+              <WhatsAppIcon className="size-5" /> Chat on WhatsApp
+            </Button>
           </div>
-        </section>
+        </PageHero>
 
-        {/* ── Quick answer (answer-first block for Google AI Overviews / ChatGPT / Perplexity) ── */}
-        <section className="px-4 pb-8" aria-labelledby="summary-heading">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md md:p-10">
-            <h2 id="summary-heading" className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300/80">
-              {service.name} at a glance
+        {/* Answer-first block for Google AI Overviews / ChatGPT / Perplexity */}
+        <section aria-labelledby="summary-heading" className="px-4 pt-16 lg:pt-20">
+          <div className="mx-auto max-w-5xl rounded-[1.75rem] bg-mist p-7 ring-1 ring-line sm:p-10">
+            <Eyebrow>At a glance</Eyebrow>
+            <h2 id="summary-heading" className="mt-4 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+              {service.name}: the short answer
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">{service.summary}</p>
-            <p className="mt-4 text-base leading-relaxed text-white/65">{service.description}</p>
+            <p className="mt-4 text-lg leading-relaxed text-ink">{service.summary}</p>
+            <p className="mt-4 leading-relaxed text-body">{service.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="flex items-center gap-1.5 text-xs text-white/50">
-                <MapPin className="h-3.5 w-3.5" /> Serving:
+              <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-bold text-mute">
+                <MapPin className="size-4 text-brand" aria-hidden="true" /> Serving:
               </span>
               {SERVICE_MARKETS.map((m) => (
-                <span key={m} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+                <span key={m} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-navy ring-1 ring-line">
                   {m}
                 </span>
               ))}
@@ -136,118 +92,99 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
           </div>
         </section>
 
-        {/* ── Features ── */}
-        <section className="px-4 py-16" aria-labelledby="features-heading">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
-              <h2 id="features-heading" className="text-3xl font-bold text-white md:text-4xl">
-                {service.featuresTitle ?? `What our ${service.shortName.toLowerCase()} service includes`}
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-white/55">End-to-end delivery – design, build, launch and support.</p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {service.features.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-colors hover:border-white/20"
-                >
-                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 ring-1 ring-white/10">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-semibold text-white">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">{f.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+        {/* Features */}
+        <section aria-labelledby="features-heading" className="px-4 py-20 lg:py-24">
+          <SectionHeading
+            id="features-heading"
+            eyebrow="What's included"
+            title={service.featuresTitle ?? <>What our {service.shortName.toLowerCase()} service <Accent>includes</Accent></>}
+            intro="End-to-end delivery: design, build, launch and support."
+          />
+          <ul className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.features.map((f, i) => (
+              <li key={f.title} className="rounded-3xl bg-white p-7 ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(20,23,58,0.45)]">
+                <span className={`inline-flex size-12 items-center justify-center rounded-2xl text-lg font-extrabold ${tileTones[tones[i % tones.length]]}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-navy">{f.title}</h3>
+                <p className="mt-2 leading-relaxed text-body">{f.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* ── Why us ── */}
-        <section className="px-4 py-16" aria-labelledby="why-heading">
-          <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-2">
+        {/* Why us */}
+        <section aria-labelledby="why-heading" className="bg-mist px-4 py-20 lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2">
             <div>
-              <h2 id="why-heading" className="text-3xl font-bold text-white md:text-4xl">
-                Why businesses choose {SITE.name}
+              <Eyebrow>Why choose us</Eyebrow>
+              <h2 id="why-heading" className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-[-0.025em] text-navy sm:text-4xl">
+                Why businesses choose <Accent>{SITE.name}</Accent>
               </h2>
-              <p className="mt-5 leading-relaxed text-white/65">
-                Whether you are a startup, a growing SME in India, or a company in the UK, USA or Middle East looking for a
-                reliable offshore team, you get senior-level engineering, clear communication and pricing that makes sense.
+              <p className="mt-5 text-lg leading-relaxed text-body">
+                Whether you&apos;re a startup, a growing business in India, or a company in the UK, USA or Middle East looking for a reliable offshore team,
+                you get senior-level engineering, clear communication and pricing that makes sense.
               </p>
               {service.priceFrom && (
-                <Link href="/pricing" className="mt-6 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-medium text-emerald-200 hover:bg-emerald-400/20">
-                  {service.priceFrom.note} · see full pricing →
+                <Link href="/pricing" className="mt-7 inline-flex items-center gap-2 rounded-full bg-sage px-5 py-2.5 text-sm font-extrabold text-mint hover:bg-[#d7f3e5]">
+                  {service.priceFrom.note} · See full pricing <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               )}
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-3 rounded-3xl bg-white p-7 ring-1 ring-line">
               {service.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
-                  <span className="text-sm text-white/80">{b}</span>
-                </li>
+                <Check key={b}>{b}</Check>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* ── FAQ – native <details> so answers are always in the HTML for search & AI crawlers ── */}
-        <section className="px-4 py-16" aria-labelledby="faq-heading">
-          <div className="mx-auto max-w-3xl">
-            <h2 id="faq-heading" className="mb-10 text-center text-3xl font-bold text-white md:text-4xl">
-              {service.name}: frequently asked questions
-            </h2>
-            <div className="space-y-3">
-              {service.faqs.map((faq, i) => (
-                <details
-                  key={faq.question}
-                  open={i === 0}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left">
-                    <h3 className="text-sm font-semibold text-white md:text-base">{faq.question}</h3>
-                    <ChevronDown className="h-5 w-5 shrink-0 text-white/50 transition-transform group-open:rotate-180" aria-hidden="true" />
-                  </summary>
-                  <p className="border-t border-white/10 px-6 pb-5 pt-4 text-sm leading-relaxed text-white/70 md:text-base">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
+        {/* FAQ – native <details> so answers are always in the HTML for search & AI crawlers */}
+        <section aria-labelledby="faq-heading" className="px-4 py-20 lg:py-24">
+          <SectionHeading
+            id="faq-heading"
+            eyebrow="FAQ"
+            title={
+              <>
+                {service.shortName}: <Accent>frequently asked questions</Accent>
+              </>
+            }
+          />
+          <div className="mx-auto mt-12 max-w-3xl space-y-3">
+            {service.faqs.map((faq, i) => (
+              <details
+                key={faq.question}
+                open={i === 0}
+                className="group rounded-2xl bg-white ring-1 ring-line open:shadow-[0_20px_40px_-28px_rgba(20,23,58,0.45)] open:ring-brand/30 [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
+                  <h3 className="text-left text-base font-extrabold text-navy sm:text-lg">{faq.question}</h3>
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition-colors group-open:rotate-45 group-open:bg-brand group-open:text-white" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p className="px-6 pb-6 leading-relaxed text-body">{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </section>
 
-        {/* ── CTA ── */}
-        <section className="px-4 py-16">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-white/15 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(52,211,153,0.15),transparent),radial-gradient(50%_60%_at_100%_100%,rgba(56,189,248,0.12),transparent)] p-8 text-center md:p-14">
-            <h2 className="text-balance text-3xl font-bold text-white md:text-4xl">{service.ctaTitle}</h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/70">{service.ctaDescription}</p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/contact#quote" className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-black hover:bg-slate-100">
-                Get a free quote <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15803d] px-7 py-4 font-semibold text-white hover:bg-[#166534]">
-                <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
-              </a>
-            </div>
-          </div>
-        </section>
+        <CtaBand title={service.ctaTitle} intro={service.ctaDescription} location={`service_${service.slug}`} />
 
-        {/* ── Related services (internal linking) ── */}
-        <section className="px-4 pb-24 pt-8" aria-labelledby="related-heading">
+        {/* Related services (internal linking) */}
+        <section aria-labelledby="related-heading" className="px-4 pb-10">
           <div className="mx-auto max-w-6xl">
-            <h2 id="related-heading" className="mb-6 text-xl font-semibold text-white">Other services</h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((r) => {
+            <h2 id="related-heading" className="text-xl font-extrabold text-navy">
+              Other services
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((r, i) => {
                 const Icon = iconMap[r.icon]
                 return (
-                  <Link key={r.slug} href={`/services/${r.slug}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/25">
-                    <Icon className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-                    <span className="flex-1 text-sm font-medium text-white">{r.name}</span>
-                    <ArrowRight className="h-4 w-4 text-white/40 transition-transform group-hover:translate-x-1" />
+                  <Link key={r.slug} href={`/services/${r.slug}`} className="group flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-28px_rgba(20,23,58,0.5)]">
+                    <IconTile icon={Icon} tone={tones[i % tones.length]} size="sm" />
+                    <span className="flex-1 text-sm font-bold text-navy">{r.name}</span>
+                    <ArrowRight className="size-4 text-mute transition-transform group-hover:translate-x-1 group-hover:text-brand" aria-hidden="true" />
                   </Link>
                 )
               })}
@@ -255,10 +192,7 @@ export function ServicePageTemplate({ service }: { service: ServiceData }) {
           </div>
         </section>
       </main>
-
-      <div className="relative z-10">
-        <Footer />
-      </div>
+      <SiteFooter />
     </div>
   )
 }

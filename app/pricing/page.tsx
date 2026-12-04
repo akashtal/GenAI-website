@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
+import { Accent, AccentBright, Button, Eyebrow } from "@/components/site/ui"
+import { WhatsAppIcon } from "@/components/whatsapp-float"
 import { StaticPageShell } from "@/components/static-page-shell"
 import { SITE, whatsappLink } from "@/lib/site"
 
@@ -101,39 +103,48 @@ export default function PricingPage() {
     <StaticPageShell
       crumb="Pricing"
       eyebrow="Pricing"
-      title="How much do websites, apps and software cost?"
+      title={
+        <>
+          How much do websites, apps &amp; software <AccentBright>cost?</AccentBright>
+        </>
+      }
       intro={
-        <p>
+        <>
           Typical prices and timelines for projects with {SITE.name}. Every project gets a free consultation and a{" "}
-          <strong className="text-white">fixed quote in writing</strong> before work starts – the ranges below help you budget.
-          Prices are in Indian rupees; international projects are quoted in USD or GBP.
-        </p>
+          <strong className="text-white">fixed quote in writing</strong> before work starts. The ranges below help you budget. Prices are in
+          Indian rupees; international projects are quoted in USD or GBP.
+        </>
       }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section aria-labelledby="price-table">
-        <h2 id="price-table" className="text-2xl font-bold text-white">Typical project prices</h2>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+        <Eyebrow>Price guide</Eyebrow>
+        <h2 id="price-table" className="mt-4 text-3xl font-extrabold tracking-tight text-navy">
+          Typical project <Accent>prices</Accent>
+        </h2>
+        <div className="mt-8 overflow-x-auto rounded-3xl ring-1 ring-line">
           <table className="w-full min-w-[640px] text-left text-sm">
             <caption className="sr-only">Typical price and timeline per type of project</caption>
-            <thead className="bg-white/[0.06] text-white">
+            <thead className="bg-navy text-white">
               <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">Project</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Typical price</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Timeline</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Typically includes</th>
+                <th scope="col" className="px-5 py-4 font-bold">Project</th>
+                <th scope="col" className="px-5 py-4 font-bold">Typical price</th>
+                <th scope="col" className="px-5 py-4 font-bold">Timeline</th>
+                <th scope="col" className="px-5 py-4 font-bold">Typically includes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10 bg-black/40 text-white/75">
+            <tbody className="divide-y divide-line bg-white text-body">
               {rows.map((r) => (
-                <tr key={r.service}>
-                  <th scope="row" className="px-4 py-4 font-medium text-white">
-                    <Link href={r.href} className="underline-offset-4 hover:underline">{r.service}</Link>
+                <tr key={r.service} className="hover:bg-mist">
+                  <th scope="row" className="px-5 py-4 font-bold text-navy">
+                    <Link href={r.href} className="underline-offset-4 hover:text-brand hover:underline">
+                      {r.service}
+                    </Link>
                   </th>
-                  <td className="whitespace-nowrap px-4 py-4 font-semibold text-emerald-300">{r.price}</td>
-                  <td className="px-4 py-4">{r.timeline}</td>
-                  <td className="px-4 py-4">{r.includes}</td>
+                  <td className="whitespace-nowrap px-5 py-4 font-extrabold text-brand">{r.price}</td>
+                  <td className="px-5 py-4">{r.timeline}</td>
+                  <td className="px-5 py-4">{r.includes}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,40 +152,53 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="mt-16" aria-labelledby="factors">
-        <h2 id="factors" className="text-2xl font-bold text-white">What affects the price?</h2>
-        <ul className="mt-6 space-y-3">
+      <section className="mt-20" aria-labelledby="factors">
+        <Eyebrow>Cost factors</Eyebrow>
+        <h2 id="factors" className="mt-4 text-3xl font-extrabold tracking-tight text-navy">
+          What affects the <Accent>price?</Accent>
+        </h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {factors.map(([t, d]) => (
-            <li key={t} className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span className="text-white/75"><strong className="text-white">{t}.</strong> {d}</span>
+            <li key={t} className="flex gap-3 rounded-2xl bg-mist px-5 py-5">
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+              <span className="text-body">
+                <strong className="text-navy">{t}.</strong> {d}
+              </span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-16" aria-labelledby="pricing-faq">
-        <h2 id="pricing-faq" className="text-2xl font-bold text-white">Pricing questions</h2>
-        <div className="mt-6 space-y-4">
-          {faqs.map((f) => (
-            <div key={f.q} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-              <h3 className="font-semibold text-white">{f.q}</h3>
-              <p className="mt-2 leading-relaxed text-white/70">{f.a}</p>
-            </div>
+      <section className="mt-20" aria-labelledby="pricing-faq">
+        <Eyebrow>FAQ</Eyebrow>
+        <h2 id="pricing-faq" className="mt-4 text-3xl font-extrabold tracking-tight text-navy">
+          Pricing <Accent>questions</Accent>
+        </h2>
+        <div className="mt-8 space-y-3">
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0} className="group rounded-2xl bg-white ring-1 ring-line open:ring-brand/30 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
+                <h3 className="text-left font-extrabold text-navy">{f.q}</h3>
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition-colors group-open:rotate-45 group-open:bg-brand group-open:text-white" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p className="px-6 pb-6 leading-relaxed text-body">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>
 
-      <section className="mt-16 rounded-3xl border border-white/15 bg-white/[0.04] p-8 text-center">
-        <h2 className="text-2xl font-bold text-white">Get your exact price</h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/70">Tell us what you need and get a fixed quote within 24 hours.</p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/contact#quote" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-black hover:bg-slate-100">
-            Get a free quote <ArrowRight className="h-5 w-5" />
-          </Link>
-          <a href={whatsappLink("Hi! I saw your pricing page and would like a quote.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#15803d] px-7 py-3.5 font-semibold text-white hover:bg-[#166534]">
-            Ask on WhatsApp
-          </a>
+      <section className="relative mt-20 overflow-hidden rounded-[1.75rem] bg-navy p-8 text-center text-white sm:p-12">
+        <h2 className="text-3xl font-extrabold tracking-tight">Get your exact price</h2>
+        <p className="mx-auto mt-3 max-w-xl text-white/75">Tell us what you need and get a fixed quote within 24 hours.</p>
+        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button href="/contact#quote" arrow event="cta_click" params={{ location: "pricing_cta" }}>
+            Get a free quote
+          </Button>
+          <Button href={whatsappLink("Hi! I saw your pricing page and would like a quote.")} variant="whatsapp" external event="contact_whatsapp" params={{ location: "pricing_cta" }}>
+            <WhatsAppIcon className="size-5" /> Ask on WhatsApp
+          </Button>
         </div>
       </section>
     </StaticPageShell>

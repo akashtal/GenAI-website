@@ -9,6 +9,11 @@ import { GoogleTagManager } from "@/components/SEC/google-tag-manager"
 import { GoogleAnalytics } from "@/components/SEC/google-analytics"
 import { Toaster } from "sonner"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
+import { ChatWidget } from "@/components/site/chat-widget"
+import { Plus_Jakarta_Sans } from "next/font/google"
+
+// One brand typeface, self-hosted by next/font (no layout shift). Heavy weights for headings.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--ff-jakarta", display: "swap" })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://genaidigitalsolution.com"),
@@ -60,13 +65,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en-IN" className="dark">
+    <html lang="en-IN" className={jakarta.variable}>
       <body className="font-sans antialiased">
         <Suspense fallback={null}>
           {children}
         </Suspense>
         <WhatsAppFloat />
-        <Toaster theme="dark" position="top-center" richColors closeButton />
+        <ChatWidget />
+        <Toaster theme="light" position="top-center" richColors closeButton />
         <SpeedInsights />
         <Analytics />
         <JsonLd />

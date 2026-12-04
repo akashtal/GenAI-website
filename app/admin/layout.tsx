@@ -16,7 +16,7 @@ export default async function AdminLayout({
 
     return (
         <SessionProvider session={session}>
-            <div className="min-h-screen bg-gray-950">
+            <div className="dark min-h-screen bg-gray-950 text-white">
                 <AdminSidebar />
                 <main className="lg:pl-64">
                     <div className="p-6 lg:p-8">

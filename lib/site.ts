@@ -14,6 +14,22 @@ export const SITE = {
   country: "India",
 } as const
 
+// Trust badges shown in the hero and footer. Each badge only renders when its value is filled in,
+// so the site never shows a made-up registration number or rating. Fill these from real documents.
+export const TRUST: {
+  gstin: string | null
+  udyam: string | null
+  googleRating: number | null
+  googleReviewCount: number | null
+  googleReviewsUrl: string | null
+} = {
+  gstin: null, // e.g. "18ABCDE1234F1Z5"
+  udyam: null, // e.g. "UDYAM-AS-03-0000000"
+  googleRating: null, // e.g. 4.9
+  googleReviewCount: null, // e.g. 27
+  googleReviewsUrl: null, // link to the Google Business Profile reviews
+}
+
 export function whatsappLink(message = "Hi! I found you on your website and I'd like a quote for a project.") {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`
 }

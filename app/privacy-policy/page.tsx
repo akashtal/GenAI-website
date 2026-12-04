@@ -14,8 +14,8 @@ const UPDATED = "20 November 2026"
 
 export default function PrivacyPolicyPage() {
   return (
-    <StaticPageShell crumb="Privacy Policy" title="Privacy Policy" intro={<p>Last updated: {UPDATED}</p>}>
-      <div className="space-y-10 leading-relaxed text-white/75 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2">
+    <StaticPageShell crumb="Privacy Policy" title="Privacy Policy" intro={<>Last updated: {UPDATED}</>}>
+      <div className="space-y-10 leading-relaxed text-body [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-navy [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2">
         <section>
           <p>
             This policy explains how {SITE.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), headquartered in {SITE.city}, {SITE.region},{" "}
@@ -28,15 +28,15 @@ export default function PrivacyPolicyPage() {
           <h2>Information we collect</h2>
           <ul>
             <li>
-              <strong className="text-white">Information you give us</strong> through our contact, quote and calculator forms: your
+              <strong className="text-navy">Information you give us</strong> through our contact, quote and calculator forms: your
               name, email address, phone or WhatsApp number, company name, the service you are interested in, budget range and your
               message.
             </li>
             <li>
-              <strong className="text-white">Messages you send us</strong> directly by email, phone or WhatsApp.
+              <strong className="text-navy">Messages you send us</strong> directly by email, phone or WhatsApp.
             </li>
             <li>
-              <strong className="text-white">Usage data</strong> collected automatically through cookies and similar technologies –
+              <strong className="text-navy">Usage data</strong> collected automatically through cookies and similar technologies –
               such as pages visited, approximate location, device and browser type, and how you arrived at the site.
             </li>
           </ul>
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
           <p>
             You may ask to access, correct or delete the personal information we hold about you, withdraw consent, or raise a grievance.
             Email us at{" "}
-            <a href={`mailto:${SITE.email}`} className="text-emerald-300 underline underline-offset-4">{SITE.email}</a> and we will
+            <a href={`mailto:${SITE.email}`} className="font-semibold text-brand underline underline-offset-4">{SITE.email}</a> and we will
             respond within a reasonable time.
           </p>
         </section>
@@ -114,8 +114,8 @@ export default function PrivacyPolicyPage() {
           <h2>Contact</h2>
           <p>
             {SITE.name}, {SITE.city}, {SITE.region}, {SITE.country} ·{" "}
-            <a href={`mailto:${SITE.email}`} className="text-emerald-300 underline underline-offset-4">{SITE.email}</a> ·{" "}
-            <a href={SITE.phoneHref} className="text-emerald-300 underline underline-offset-4">{SITE.phone}</a>
+            <a href={`mailto:${SITE.email}`} className="font-semibold text-brand underline underline-offset-4">{SITE.email}</a> ·{" "}
+            <a href={SITE.phoneHref} className="font-semibold text-brand underline underline-offset-4">{SITE.phone}</a>
           </p>
         </section>
       </div>

@@ -1,22 +1,18 @@
 "use client"
 
-import React from "react"
-
-import { useState } from "react"
-import { GlassmorphismNav } from "@/components/glassmorphism-nav"
-import { Footer } from "@/components/footer"
-import dynamic from "next/dynamic"
-
-const Aurora = dynamic(() => import("@/components/aurora-bg"), { ssr: false })
-import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Clock, Send, MessageSquare, ChevronDown, Loader2, CheckCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
+import { useState, type ChangeEvent, type FormEvent } from "react"
+import { Mail, Phone, MapPin, Send, MessageSquare, Loader2, CheckCircle } from "lucide-react"
 import { toast } from "sonner"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { AccentBright, Eyebrow, IconTile, PageHero, type TileTone } from "@/components/site/ui"
 import { SITE, trackEvent, whatsappLink } from "@/lib/site"
 import { WhatsAppIcon } from "@/components/whatsapp-float"
+
+const cardTones: TileTone[] = ["sage", "peach", "lilac", "sky", "butter"]
+const field =
+  "h-12 w-full rounded-xl bg-mist px-4 text-ink ring-1 ring-line placeholder:text-mute focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/50 disabled:opacity-50"
+const label = "mb-2 block text-sm font-bold text-navy"
 
 const contactInfo = [
   {
@@ -98,7 +94,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
 
@@ -137,328 +133,211 @@ export default function ContactPage() {
     }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
   return (
-    <div className="min-h-screen bg-black overflow-hidden">
-      <main className="min-h-screen relative overflow-hidden">
-        <div className="fixed inset-0 w-full h-full">
-          <Aurora colorStops={["#475569", "#64748b", "#475569"]} amplitude={1.2} blend={0.6} speed={0.8} />
-        </div>
-        <div className="relative z-10">
-          <GlassmorphismNav />
+    <div className="min-h-screen bg-white text-ink">
+      <SiteHeader />
+      <main>
+        <PageHero
+          crumbs={[{ name: "Contact" }]}
+          eyebrow="Get in touch"
+          title={
+            <>
+              Let&apos;s build <AccentBright>something great</AccentBright>
+            </>
+          }
+          intro="Tell us about your project and get a free, fixed quote within 24 hours, or message us on WhatsApp for a faster reply."
+          aside={
+            <ul className="space-y-2.5 rounded-3xl bg-white p-4 text-navy sm:p-5">
+              {contactInfo.map((info, i) => {
+                const inner = (
+                  <>
+                    <IconTile icon={info.icon} tone={cardTones[i % cardTones.length]} size="sm" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-mute">{info.title}</span>
+                      <span className="block break-words font-extrabold">{info.details}</span>
+                      <span className="block text-xs text-mute">{info.description}</span>
+                    </span>
+                  </>
+                )
+                return (
+                  <li key={i}>
+                    {info.href ? (
+                      <a
+                        href={info.href}
+                        target={info.href.startsWith("http") ? "_blank" : undefined}
+                        rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        onClick={() => info.event && trackEvent(info.event, { location: "contact_cards" })}
+                        className="flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-mist"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-3 p-2.5">{inner}</div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          }
+        />
 
-          {/* Hero Section */}
-          <section className="min-h-[40vh] flex items-center justify-center px-4 py-20 relative">
-            <div className="max-w-4xl mx-auto text-center relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-8 mt-12"
-              >
-                <span className="w-2 h-2 bg-white/60 rounded-full mr-2 animate-pulse"></span>
-                Get in Touch
-              </motion.div>
+        <section className="px-4 py-20 lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-12">
+            {/* Form */}
+            <div className="rounded-[1.75rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(20,23,58,0.45)] ring-1 ring-line sm:p-9 lg:col-span-7">
+              <Eyebrow>Free quote</Eyebrow>
+              <h2 id="quote" className="mt-4 scroll-mt-28 text-3xl font-extrabold tracking-tight text-navy">
+                Get a free quote
+              </h2>
+              <p className="mt-2 text-body">Takes 1 minute. We reply within 24 hours with a cost estimate and next steps.</p>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-balance mb-6"
-              >
-                <span className="text-foreground">Let&apos;s Build</span>
-                <br />
-                <span className="text-foreground">Something Great</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-base sm:text-xl md:text-2xl text-white text-balance max-w-3xl mx-auto mb-8 leading-relaxed font-light"
-              >
-                Tell us about your project and get a free, fixed quote within 24 hours – or message us on WhatsApp for a faster reply.
-              </motion.p>
-            </div>
-          </section>
-
-          {/* Contact Info Cards */}
-          <section className="py-8 px-4">
-            <div className="max-w-6xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="grid grid-cols-2 md:grid-cols-4 gap-4"
-              >
-                {contactInfo.map((info, index) => (
-                  <motion.a
-                    href={info.href}
-                    target={info.href?.startsWith("http") ? "_blank" : undefined}
-                    rel={info.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    onClick={() => info.event && trackEvent(info.event, { location: "contact_cards" })}
-                    key={info.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="block bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 hover:border-white/25 transition-all break-words"
-                  >
-                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <info.icon className="w-6 h-6 text-white" />
+              {isSubmitted ? (
+                <div className="flex flex-col items-center justify-center py-14 text-center" role="status">
+                  <span className="inline-flex size-16 items-center justify-center rounded-full bg-sage text-mint">
+                    <CheckCircle className="size-8" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-xl font-extrabold text-navy">Message sent!</h3>
+                  <p className="mt-2 text-body">Thank you for reaching out. We&apos;ll get back to you within 24 hours.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                  <div className="grid gap-5 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="name" className={label}>Full name *</label>
+                      <input id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="Your name" className={field} required disabled={isSubmitting} />
                     </div>
-                    <h3 className="text-white font-medium mb-1">{info.title}</h3>
-                    <p className="text-white/80 text-sm mb-1 whitespace-pre-line">{info.details}</p>
-                    <p className="text-white/50 text-xs">{info.description}</p>
-                  </motion.a>
-                ))}
-              </motion.div>
-            </div>
-          </section>
-
-          {/* Contact Form Section */}
-          <section className="py-16 px-4">
-            <div className="max-w-6xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-12">
-                {/* Form */}
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8"
-                >
-                  <h2 id="quote" className="scroll-mt-28 text-2xl font-bold text-white mb-2">Get a free quote</h2>
-                  <p className="text-white/60 text-sm mb-6">Takes 1 minute. We reply within 24 hours with a cost estimate and next steps.</p>
-
-                  {isSubmitted ? (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="flex flex-col items-center justify-center py-12 text-center"
-                    >
-                      <CheckCircle className="w-16 h-16 text-green-400 mb-4" />
-                      <h3 className="text-xl font-semibold text-white mb-2">Message Sent!</h3>
-                      <p className="text-white/70">Thank you for reaching out. We&apos;ll get back to you within 24 hours.</p>
-                    </motion.div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="name" className="text-white/80">Full Name *</Label>
-                          <Input
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Your name"
-                            className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-white/30"
-                            required
-                            disabled={isSubmitting}
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="email" className="text-white/80">Email Address *</Label>
-                          <Input
-                            id="email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="you@business.com"
-                            className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-white/30"
-                            required
-                            disabled={isSubmitting}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="phone" className="text-white/80">Phone / WhatsApp</Label>
-                          <Input
-                            id="phone"
-                            name="phone"
-                            type="tel"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            placeholder="+91 98xxx xxxxx"
-                            className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-white/30"
-                            disabled={isSubmitting}
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="company" className="text-white/80">Company</Label>
-                          <Input
-                            id="company"
-                            name="company"
-                            value={formData.company}
-                            onChange={handleChange}
-                            placeholder="Your Company"
-                            className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-white/30"
-                            disabled={isSubmitting}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="service" className="text-white/80">Service Interested In</Label>
-                        <select
-                          id="service"
-                          name="service"
-                          value={formData.service}
-                          onChange={handleChange}
-                          className="w-full h-10 px-3 rounded-md bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none disabled:opacity-50"
-                          disabled={isSubmitting}
-                        >
-                          <option value="" className="bg-gray-900">Select a service</option>
-                          <option value="Website" className="bg-gray-900">Website / E-commerce</option>
-                          <option value="Mobile app" className="bg-gray-900">Mobile App (Android / iOS)</option>
-                          <option value="Custom software" className="bg-gray-900">Custom Software</option>
-                          <option value="CRM / ERP" className="bg-gray-900">CRM / ERP System</option>
-                          <option value="AI chatbot / automation" className="bg-gray-900">AI Chatbot / Automation</option>
-                          <option value="Digital marketing / SEO" className="bg-gray-900">Digital Marketing / SEO</option>
-                          <option value="Other" className="bg-gray-900">Other / Not sure</option>
-                        </select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="budget" className="text-white/80">Estimated Budget</Label>
-                        <select
-                          id="budget"
-                          name="budget"
-                          value={formData.budget}
-                          onChange={handleChange}
-                          className="w-full h-10 px-3 rounded-md bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none disabled:opacity-50"
-                          disabled={isSubmitting}
-                        >
-                          <option value="" className="bg-gray-900">Select budget range</option>
-                          <option value="Under ₹50,000" className="bg-gray-900">Under ₹50,000</option>
-                          <option value="₹50,000 – ₹1.5 lakh" className="bg-gray-900">₹50,000 – ₹1.5 lakh</option>
-                          <option value="₹1.5 – ₹5 lakh" className="bg-gray-900">₹1.5 – ₹5 lakh</option>
-                          <option value="₹5 lakh+" className="bg-gray-900">₹5 lakh+</option>
-                          <option value="International (USD/GBP)" className="bg-gray-900">International project (USD / GBP)</option>
-                          <option value="Not sure yet" className="bg-gray-900">Not sure yet – advise me</option>
-                        </select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="message" className="text-white/80">What do you want to build? *</Label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          placeholder="Tell us about your project, goals, and timeline..."
-                          rows={5}
-                          className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-white/30 resize-none"
-                          required
-                          disabled={isSubmitting}
-                        />
-                      </div>
-
-                      <input type="text" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full bg-white text-black rounded-full py-4 text-lg font-medium hover:bg-gray-50 hover:scale-[1.02] transition-all disabled:opacity-50 disabled:hover:scale-100"
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <Loader2 className="mr-2 w-5 h-5 animate-spin" />
-                            Sending...
-                          </>
-                        ) : (
-                          <>
-                            Send Message
-                            <Send className="ml-2 w-5 h-5" />
-                          </>
-                        )}
-                      </Button>
-                    </form>
-                  )}
-                </motion.div>
-
-                {/* FAQ Section */}
-                <motion.div
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  id="faq"
-                >
-                  <h2 className="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-                  <div className="space-y-4">
-                    {faqs.map((faq, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden"
-                      >
-                        <details open={index === 0} className="group [&_summary::-webkit-details-marker]:hidden">
-                          <summary className="w-full px-6 py-4 flex items-center justify-between text-left cursor-pointer list-none">
-                            <h3 className="text-white font-medium">{faq.question}</h3>
-                            <ChevronDown className="w-5 h-5 shrink-0 text-white/60 transition-transform group-open:rotate-180" />
-                          </summary>
-                          <div className="px-6 pb-4">
-                            <p className="text-white/70 text-sm leading-relaxed">{faq.answer}</p>
-                          </div>
-                        </details>
-                      </motion.div>
-                    ))}
+                    <div>
+                      <label htmlFor="email" className={label}>Email address *</label>
+                      <input id="email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="you@business.com" className={field} required disabled={isSubmitting} />
+                    </div>
                   </div>
-
-                  {/* Quick Contact */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                    className="mt-8 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6"
+                  <div className="grid gap-5 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="phone" className={label}>Phone / WhatsApp</label>
+                      <input id="phone" name="phone" type="tel" autoComplete="tel" value={formData.phone} onChange={handleChange} placeholder="+91 98xxx xxxxx" className={field} disabled={isSubmitting} />
+                    </div>
+                    <div>
+                      <label htmlFor="company" className={label}>Company</label>
+                      <input id="company" name="company" autoComplete="organization" value={formData.company} onChange={handleChange} placeholder="Your company" className={field} disabled={isSubmitting} />
+                    </div>
+                  </div>
+                  <div className="grid gap-5 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="service" className={label}>Service interested in</label>
+                      <select id="service" name="service" value={formData.service} onChange={handleChange} className={field} disabled={isSubmitting}>
+                        <option value="">Select a service</option>
+                        <option value="Website">Website / E-commerce</option>
+                        <option value="Mobile app">Mobile App (Android / iOS)</option>
+                        <option value="Custom software">Custom Software</option>
+                        <option value="CRM / ERP">CRM / ERP System</option>
+                        <option value="AI chatbot / automation">AI Chatbot / Automation</option>
+                        <option value="Digital marketing / SEO">Digital Marketing / SEO</option>
+                        <option value="Other">Other / Not sure</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="budget" className={label}>Estimated budget</label>
+                      <select id="budget" name="budget" value={formData.budget} onChange={handleChange} className={field} disabled={isSubmitting}>
+                        <option value="">Select budget range</option>
+                        <option value="Under ₹50,000">Under ₹50,000</option>
+                        <option value="₹50,000 – ₹1.5 lakh">₹50,000 – ₹1.5 lakh</option>
+                        <option value="₹1.5 – ₹5 lakh">₹1.5 – ₹5 lakh</option>
+                        <option value="₹5 lakh+">₹5 lakh+</option>
+                        <option value="International (USD/GBP)">International project (USD / GBP)</option>
+                        <option value="Not sure yet">Not sure yet – advise me</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="message" className={label}>What do you want to build? *</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Tell us about your project, goals and timeline..."
+                      rows={5}
+                      className={`${field} h-auto resize-none py-3`}
+                      required
+                      disabled={isSubmitting}
+                    />
+                  </div>
+                  <input type="text" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-lg font-extrabold text-white shadow-[0_14px_30px_-12px_rgba(217,64,15,0.7)] transition-colors hover:bg-brand-dark disabled:opacity-60"
                   >
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
-                        <MessageSquare className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-white font-medium">Prefer a quick chat?</h3>
-                        <p className="text-white/60 text-sm">Message or call us – we usually reply within the hour.</p>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <a
-                        href={whatsappLink("Hi! I'd like to book a quick call about a project.")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackEvent("contact_whatsapp", { location: "contact_quick_chat" })}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15803d] py-3 font-semibold text-white hover:bg-[#166534]"
-                      >
-                        <WhatsAppIcon className="w-5 h-5" /> WhatsApp
-                      </a>
-                      <a
-                        href={SITE.phoneHref}
-                        onClick={() => trackEvent("contact_call", { location: "contact_quick_chat" })}
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 py-3 font-medium text-white hover:bg-white/10"
-                      >
-                        <Phone className="w-4 h-4" /> Call now
-                      </a>
-                    </div>
-                  </motion.div>
-                </motion.div>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="size-5 animate-spin" aria-hidden="true" /> Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send message <Send className="size-5" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* FAQ + quick contact */}
+            <div id="faq" className="scroll-mt-28 lg:col-span-5">
+              <Eyebrow>FAQ</Eyebrow>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-navy">Frequently asked questions</h2>
+              <div className="mt-6 space-y-3">
+                {faqs.map((faq, index) => (
+                  <details key={index} open={index === 0} className="group rounded-2xl bg-white ring-1 ring-line open:ring-brand/30 [&_summary::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
+                      <h3 className="text-left font-extrabold text-navy">{faq.question}</h3>
+                      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition-colors group-open:rotate-45 group-open:bg-brand group-open:text-white" aria-hidden="true">
+                        +
+                      </span>
+                    </summary>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-body">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-3xl bg-navy p-6 text-white">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10">
+                    <MessageSquare className="size-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-extrabold">Prefer a quick chat?</h3>
+                    <p className="text-sm text-white/70">Message or call us. We usually reply within the hour.</p>
+                  </div>
+                </div>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <a
+                    href={whatsappLink("Hi! I'd like to book a quick call about a project.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("contact_whatsapp", { location: "contact_quick_chat" })}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-whatsapp font-bold text-white hover:bg-[#166534]"
+                  >
+                    <WhatsAppIcon className="size-5" /> WhatsApp
+                  </a>
+                  <a
+                    href={SITE.phoneHref}
+                    onClick={() => trackEvent("contact_call", { location: "contact_quick_chat" })}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white font-bold text-navy hover:bg-mist"
+                  >
+                    <Phone className="size-4" aria-hidden="true" /> Call now
+                  </a>
+                </div>
               </div>
             </div>
-          </section>
-
-          <Footer />
-        </div>
+          </div>
+        </section>
       </main>
+      <SiteFooter />
     </div>
   )
 }

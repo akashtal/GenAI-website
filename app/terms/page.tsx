@@ -15,8 +15,8 @@ const UPDATED = "20 November 2026"
 
 export default function TermsPage() {
   return (
-    <StaticPageShell crumb="Terms of Use" title="Terms of Use" intro={<p>Last updated: {UPDATED}</p>}>
-      <div className="space-y-10 leading-relaxed text-white/75 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white">
+    <StaticPageShell crumb="Terms of Use" title="Terms of Use" intro={<>Last updated: {UPDATED}</>}>
+      <div className="space-y-10 leading-relaxed text-body [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-navy">
         <section>
           <p>
             These terms apply to your use of {SITE.url.replace("https://", "")} (the &ldquo;website&rdquo;), operated by {SITE.name},{" "}
@@ -73,7 +73,7 @@ export default function TermsPage() {
         <section>
           <h2>Privacy</h2>
           <p>
-            Our <Link href="/privacy-policy" className="text-emerald-300 underline underline-offset-4">Privacy Policy</Link> explains how
+            Our <Link href="/privacy-policy" className="font-semibold text-brand underline underline-offset-4">Privacy Policy</Link> explains how
             we handle personal information.
           </p>
         </section>
@@ -87,7 +87,7 @@ export default function TermsPage() {
           <h2>Contact</h2>
           <p>
             Questions about these terms:{" "}
-            <a href={`mailto:${SITE.email}`} className="text-emerald-300 underline underline-offset-4">{SITE.email}</a>
+            <a href={`mailto:${SITE.email}`} className="font-semibold text-brand underline underline-offset-4">{SITE.email}</a>
           </p>
         </section>
       </div>

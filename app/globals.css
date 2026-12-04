@@ -3,39 +3,40 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.05 0 0);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.08 0 0);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.08 0 0);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.7 0.15 142);
-  --primary-foreground: oklch(0.05 0 0);
-  --secondary: oklch(0.15 0 0);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.12 0 0);
-  --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.15 0 0);
-  --accent-foreground: oklch(0.98 0 0);
+  /* Light theme for the public site (Ozosoft-style redesign). The .dark block below is kept for /admin. */
+  --background: #ffffff;
+  --foreground: #0f1222;
+  --card: #ffffff;
+  --card-foreground: #0f1222;
+  --popover: #ffffff;
+  --popover-foreground: #0f1222;
+  --primary: #d9400f;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5fb;
+  --secondary-foreground: #14173a;
+  --muted: #f4f5fb;
+  --muted-foreground: #565c7a;
+  --accent: #fff1ea;
+  --accent-foreground: #14173a;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0 0);
-  --input: oklch(0.15 0 0);
-  --ring: oklch(0.7 0.15 142);
-  --chart-1: oklch(0.7 0.15 142);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.5 0.07 227.392);
-  --chart-4: oklch(0.8 0.189 84.429);
-  --chart-5: oklch(0.75 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.08 0 0);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.7 0.15 142);
-  --sidebar-primary-foreground: oklch(0.05 0 0);
-  --sidebar-accent: oklch(0.15 0 0);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.2 0 0);
-  --sidebar-ring: oklch(0.7 0.15 142);
+  --destructive-foreground: #ffffff;
+  --border: #e4e6f0;
+  --input: #dcdfeb;
+  --ring: #d9400f;
+  --chart-1: #d9400f;
+  --chart-2: #6d5df6;
+  --chart-3: #12b76a;
+  --chart-4: #ffa41b;
+  --chart-5: #2e90fa;
+  --radius: 0.875rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f1222;
+  --sidebar-primary: #d9400f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f5fb;
+  --sidebar-accent-foreground: #14173a;
+  --sidebar-border: #e4e6f0;
+  --sidebar-ring: #d9400f;
 }
 
 .dark {
@@ -73,8 +74,34 @@
   --sidebar-ring: oklch(0.7 0.15 142);
 }
 
+/* Brand palette (Ozosoft-inspired): deep navy, bold orange, violet + green secondaries.
+   brand (#d9400f) passes 4.5:1 with white text; brand-bright is for large text / decoration on navy. */
+@theme {
+  --color-navy: #14173a;
+  --color-navy-2: #1d2152;
+  --color-navy-3: #2a2f6b;
+  --color-ink: #0f1222;
+  --color-body: #474d6b;
+  --color-mute: #6b7190;
+  --color-line: #e4e6f0;
+  --color-mist: #f4f5fb;
+  --color-brand: #d9400f;
+  --color-brand-dark: #b33208;
+  --color-brand-bright: #ff6b35;
+  --color-amber: #ffa41b;
+  --color-violet: #6d5df6;
+  --color-mint: #12b76a;
+  --color-whatsapp: #15803d;
+  --color-peach: #fff1ea;
+  --color-lilac: #f0eeff;
+  --color-sage: #e8f8f0;
+  --color-sky: #eaf3ff;
+  --color-butter: #fff6e2;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--ff-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-script: "Dancing Script", cursive;
   --font-handwriting: "Caveat", cursive;

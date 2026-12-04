@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site"
 
 // Company-level, answer-first FAQs. Rendered with native <details> so every answer is in the
 // server HTML (readable by Google and AI crawlers) and mirrored in FAQPage structured data.
-const faqs = [
+export const faqs = [
   {
     q: `What does ${SITE.name} do?`,
     a: `${SITE.name} is an Indian software development company. We design and build websites, Android & iOS mobile apps, custom software, CRM/ERP systems and AI solutions such as WhatsApp and website chatbots for startups and businesses across India and worldwide.`,
